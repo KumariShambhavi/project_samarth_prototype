@@ -1,0 +1,16 @@
+
+version: '3.8'
+services:
+  web:
+    image: tiangolo/uvicorn-gunicorn-fastapi:python3.10
+    container_name: samarth_web
+    volumes:
+      - ./backend:/app
+      - ./frontend:/app/frontend_static
+      - ./data:/app/data
+    ports:
+      - '8000:80'
+    environment:
+      - MODULE_NAME=backend.app
+      - VARIABLE_NAME=app
+      - PORT=80

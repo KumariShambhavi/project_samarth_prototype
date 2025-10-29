@@ -1,0 +1,9 @@
+dataset_id,year,state_code,state_name,district_code,district_name,crop_name,production_tonnes,area_hectares,source_url,retrieved_at
+des_crop_2016,2016,MH,Maharashtra,401,Pune,Rice,12000,5000,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2017,2017,MH,Maharashtra,402,Nashik,Maize,15000,6000,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2018,2018,KA,Karnataka,101,Bangalore Urban,Rice,11000,4500,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2019,2019,KA,Karnataka,102,Mysore,Maize,14000,5500,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2020,2020,MH,Maharashtra,403,Kolhapur,Sugarcane,50000,4000,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2021,2021,KA,Karnataka,103,Belgaum,Rice,12500,4900,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2022,2022,MH,Maharashtra,404,Aurangabad,Maize,13000,5200,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z
+des_crop_2023,2023,KA,Karnataka,104,Mangalore,Rice,13500,5300,https://www.data.gov.in/resource/district-wise-season-wise-crop-production-statistics-1997,2025-10-20T12:00:00Z

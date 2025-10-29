@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <title>Project Samarth - Prototype Chat</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif; margin:20px;}
+    #chat{border:1px solid #ddd; padding:10px; height:400px; overflow:auto;}
+    .msg{margin:8px 0;}
+    .user{color:blue;}
+    .bot{color:green;}
+    .small{font-size:0.9em; color:#666;}
+    #controls{margin-top:10px;}
+    button{padding:6px 10px;}
+  </style>
+</head>
+<body>
+  <h2>Project Samarth — Prototype Chat</h2>
+  <div id="chat"></div>
+  <div id="controls">
+    <input id="input" style="width:60%" placeholder="Type a question or click an example..." />
+    <button onclick="send()">Send</button>
+    <button onclick="runExample1()">Example: Compare Rainfall</button>
+    <button onclick="loadData()">Load sample data (ingest)</button>
+  </div>
+  <script>
+    const chat = document.getElementById('chat');
+    function append(role, text){ const d=document.createElement('div'); d.className='msg '+(role==='user'?'user':'bot'); d.innerHTML='<b>'+role+':</b> '+text; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; }
+    async function loadData(){
+      append('user','load sample data');
+      const res = await fetch('/ingest', {method:'POST'});
+      const j = await res.json();
+      append('bot', JSON.stringify(j));
+    }
+    async function send(){
+      const v = document.getElementById('input').value;
+      if(!v) return;
+      append('user', v);
+      // simple dispatch for the rainfall compare example
+      if(v.toLowerCase().includes('compare') && v.toLowerCase().includes('rainfall')){
+        // show a small form for parameters
+        const state_x = prompt('State X code (e.g., MH for Maharashtra):','MH');
+        const state_y = prompt('State Y code (e.g., KA for Karnataka):','KA');
+        const start = prompt('Start year (e.g., 2015):','2015');
+        const end = prompt('End year (e.g., 2023):','2023');
+        const topm = prompt('Top M crops to list (e.g., 3):','3');
+        append('bot','Running comparison...');
+        const body = { question: v, state_x: state_x, state_y: state_y, years: [start,end], top_m: parseInt(topm) };
+        const r = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+        const j = await r.json();
+        append('bot', '<pre>'+JSON.stringify(j, null, 2)+'</pre>');
+      } else {
+        append('bot','This prototype supports a few canned examples. Try "Compare rainfall" or use the Example button.');
+      }
+    }
+    async function runExample1(){
+      document.getElementById('input').value = 'Compare rainfall in State_X and State_Y and list top crops';
+      send();
+    }
+  </script>
+</body>
+</html>

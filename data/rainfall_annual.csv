@@ -1,0 +1,9 @@
+dataset_id,year,state_code,state_name,annual_rainfall_mm,source_url,retrieved_at
+imd_rainfall_2016,2016,MH,Maharashtra,950.3,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2017,2017,MH,Maharashtra,860.1,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2018,2018,MH,Maharashtra,1020.5,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2019,2019,KA,Karnataka,1030.0,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2020,2020,KA,Karnataka,980.2,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2021,2021,MH,Maharashtra,890.4,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2022,2022,KA,Karnataka,1010.6,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
+imd_rainfall_2023,2023,MH,Maharashtra,970.0,https://www.data.gov.in/catalog/rainfall-india,2025-10-20T12:00:00Z
